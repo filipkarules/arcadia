@@ -1,0 +1,6 @@
+$('#articles').append('<%= j render @articles %>');
+<% if @articles.next_page %>
+  $('#load-more').attr('href', '<%= articles_path(page: @articles.next_page) %>');
+<% else %>
+  $('#load-more').remove();
+<% end %>
